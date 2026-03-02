@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Sistema Escolar</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body onload="verifyLogin()">
+
+<header>
+    <h2>SISTEMA ESCOLAR</h2>
+    <!-- logout botão -->
+    <button id="logoutBtn" class="header-btn" onclick="logout()">⏏️ Sair</button>
+    <button id="themeToggle" class="header-btn" onclick="toggleTheme()">🌙 Tema</button>
+</header>
+
+<!-- navegação rápida -->
+<nav class="main-nav">
+    <a href="#calendarCard">📅 Calendário</a>
+    <a href="#dashboardCard">📊 Dashboard</a>
+    <a href="#chartsCard">📈 Gráficos</a>
+    <a href="#anoCard">📅 Ano</a>
+    <a href="#escolaCard">🏫 Escola</a>
+    <a href="#turmaCard">👥 Turma</a>
+    <a href="#compCard">📚 Componente</a>
+    <a href="#profCard">👨‍🏫 Professor</a>
+    <a href="#alunoCard">👨‍🎓 Aluno</a>
+    <a href="#funcCard">💼 Funcionário</a>
+    <a href="#notasCard">📝 Notas</a>
+</nav>
+<!-- theme toggle moved into header for cleaner layout -->
+
+
+<div class="container">
+
+<!-- CALENDÁRIO ANUAL -->
+<div id="calendarCard" class="card">
+    <h3>📅 Calendário Anual</h3>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <label for="calendarYear">Ano:</label>
+        <input type="number" id="calendarYear" value="2026">
+        <button onclick="updateCalendar()">Mostrar</button>
+    </div>
+    <div id="calendar" style="margin-top:20px;"></div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboardCard" class="card" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: white; margin-bottom: 20px;">
+<h3 style="color: white; margin-top: 0;">📊 DASHBOARD</h3>
+<div id="dashboard"></div>
+</div>
+
+<!-- GRÁFICOS -->
+<div id="chartsCard" class="card">
+<h3>📈 Gráficos e Estatísticas</h3>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+<div style="position: relative; height: 300px;">
+    <canvas id="chartPerformance"></canvas>
+</div>
+<div style="position: relative; height: 300px;">
+    <canvas id="chartDistribution"></canvas>
+</div>
+</div>
+<div style="margin-top: 20px; text-align: center;">
+    <button onclick="atualizarGraficos()" style="padding: 12px 20px;">🔄 Atualizar Gráficos</button>
+</div>
+</div>
+
+<!-- ANO -->
+<div id="anoCard" class="card">
+<h3>📅 Cadastrar Ano Letivo</h3>
+<input type="number" id="anoLetivo" placeholder="Ex: 2026">
+<button onclick="salvarAno()">Salvar</button>
+<p id="anoExibido"></p>
+</div>
+
+<!-- ESCOLA -->
+<div id="escolaCard" class="card">
+<h3>🏫 Cadastrar Escola</h3>
+<input type="text" id="nomeEscola" placeholder="Nome da Escola">
+<button onclick="salvarEscola()">Salvar</button>
+<ul id="listaEscolas"></ul>
+</div>
+
+<!-- TURMA -->
+<div id="turmaCard" class="card">
+<h3>👥 Cadastrar Turma</h3>
+<input type="text" id="nomeTurma" placeholder="Ex: 1º Ano A">
+<button onclick="salvarTurma()">Salvar</button>
+<ul id="listaTurmas"></ul>
+</div>
+
+<!-- COMPONENTE -->
+<div id="compCard" class="card">
+<h3>📚 Cadastrar Componente</h3>
+<input type="text" id="nomeComp" placeholder="Ex: Matemática">
+<button onclick="salvarComp()">Salvar</button>
+<ul id="listaComp"></ul>
+</div>
+
+<!-- PROFESSOR -->
+<div id="profCard" class="card">
+<h3>👨‍🏫 Cadastrar Professor</h3>
+<input type="text" id="nomeProf" placeholder="Nome do Professor">
+<button onclick="salvarProf()">Salvar</button>
+<ul id="listaProf"></ul>
+</div>
+
+<!-- ALUNO -->
+<div id="alunoCard" class="card">
+<h3>👨‍🎓 Cadastrar Aluno</h3>
+<input type="text" id="nomeAluno" placeholder="Nome do Aluno">
+<button onclick="salvarAluno()">Salvar</button>
+<ul id="listaAlunos"></ul>
+</div>
+
+<!-- FUNCIONÁRIO -->
+<div id="funcCard" class="card">
+<h3>💼 Cadastrar Funcionário</h3>
+<input type="text" id="nomeFuncionario" placeholder="Nome do Funcionário">
+<input type="text" id="cargoFuncionario" placeholder="Cargo">
+<button onclick="salvarFuncionario()">Salvar</button>
+<ul id="listaFuncionarios"></ul>
+</div>
+
+<!-- LANÇAR NOTAS -->
+<div id="notasCard" class="card">
+<h3>📝 Lançar Notas</h3>
+
+<div class="form-group grades-header">
+    <div>
+        <label>Aluno</label>
+        <select id="alunoSelect" onchange="loadNotasAluno()"></select>
+    </div>
+    <div>
+        <label>Turma</label>
+        <select id="turmaSelect"></select>
+    </div>
+    <div>
+        <label>Componente</label>
+        <select id="componenteSelect"></select>
+    </div>
+    <div>
+        <label>Professor</label>
+        <select id="professorSelect"></select>
+    </div>
+</div>
+
+<div class="grades-grid">
+    <div class="form-group"><label>Nota 1</label><input class="grade-input" type="number" id="n1" min="0" max="10" step="0.1"></div>
+    <div class="form-group"><label>Nota 2</label><input class="grade-input" type="number" id="n2" min="0" max="10" step="0.1"></div>
+    <div class="form-group"><label>Nota 3</label><input class="grade-input" type="number" id="n3" min="0" max="10" step="0.1"></div>
+    <div class="form-group"><label>Nota 4</label><input class="grade-input" type="number" id="n4" min="0" max="10" step="0.1"></div>
+    <div class="form-group"><label>Nota 5</label><input class="grade-input" type="number" id="n5" min="0" max="10" step="0.1"></div>
+    <div class="form-group"><label>Nota 6</label><input class="grade-input" type="number" id="n6" min="0" max="10" step="0.1"></div>
+    <div class="form-group"><label>Nota 7</label><input class="grade-input" type="number" id="n7" min="0" max="10" step="0.1"></div>
+    <div class="form-group"><label>Nota 8</label><input class="grade-input" type="number" id="n8" min="0" max="10" step="0.1"></div>
+</div>
+
+<div id="recoverySection" class="grades-grid recovery-grid hidden">
+    <div class="form-group"><label>Recuperação 1º Sem</label><input class="grade-input" type="number" id="rec1" min="0" max="10" step="0.1"></div>
+    <div class="form-group"><label>Recuperação 2º Sem</label><input class="grade-input" type="number" id="rec2" min="0" max="10" step="0.1"></div>
+    <div class="form-group"><label>Prova Final</label><input class="grade-input" type="number" id="final" min="0" max="10" step="0.1"></div>
+</div>
+
+<div class="buttons-row">
+    <button onclick="calcular()" class="btn-primary">📊 Calcular Média</button>
+    <button onclick="limparNotas()" class="btn-secondary">🧹 Limpar</button>
+</div>
+
+<div id="previewMedia" class="mt-2"></div>
+<div id="actionsNotas" class="mt-2"></div>
+<div id="resultadoNotas"></div>
+<button onclick="gerarPDF()" class="btn-primary full-width">📄 Gerar PDF</button>
+
+</div>
+
+</div>
+
+<!-- PESQUISAS -->
+<div class="container">
+<div class="card">
+    <h3>🔍 Busca Avançada</h3>
+    
+    <div style="margin-bottom: 20px;">
+        <label style="display: block; margin-bottom: 6px; font-weight: bold;">🔎 Pesquisar por Status de Notas:</label>
+        <select id="filterStatus" onchange="filtrarPorStatus()">
+            <option value="">-- Selecione --</option>
+            <option value="aprovado">✅ Aprovados (≥7)</option>
+            <option value="recuperacao">⚠️ Recuperação (5-7)</option>
+            <option value="reprovado">❌ Reprovados (<5)</option>
+        </select>
+        <ul id="resultadosStatus"></ul>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <label style="display: block; margin-bottom: 6px; font-weight: bold;">👤 Pesquisar Funcionário:</label>
+        <input type="text" id="searchFuncionario" placeholder="Buscar..." oninput="pesquisar('funcionario')"><button onclick="pesquisar('funcionario')" style="margin-left: 6px;">🔎</button>
+        <ul id="resultadosFunc"></ul>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+        <label style="display: block; margin-bottom: 6px; font-weight: bold;">👨‍🏫 Pesquisar Professor:</label>
+        <input type="text" id="searchProf" placeholder="Buscar..." oninput="pesquisar('professor')"><button onclick="pesquisar('professor')" style="margin-left: 6px;">🔎</button>
+        <ul id="resultadosProf"></ul>
+    </div>
+
+    <div>
+        <label style="display: block; margin-bottom: 6px; font-weight: bold;">👨‍🎓 Pesquisar Aluno:</label>
+        <input type="text" id="searchAluno" placeholder="Buscar..." oninput="pesquisar('aluno')"><button onclick="pesquisar('aluno')" style="margin-left: 6px;">🔎</button>
+        <ul id="resultadosAluno"></ul>
+    </div>
+</div>
+</div>
+
+<footer class="footer">
+    <p>© 2026 Sistema Escolar. Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
